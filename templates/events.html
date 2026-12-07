@@ -1,0 +1,22 @@
+﻿{% extends 'base.html' %}
+{% block title %}Events | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero">
+    <div class="container">
+        <span class="section-tag light">Events</span>
+        <h1>Seminars, workshops, cultural programs, and sports events.</h1>
+    </div>
+</section>
+<section class="section container card-grid three">
+    {% for event in events %}
+    <article class="event-card reveal-on-scroll">
+        <img src="{{ event.image }}" alt="{{ event.title }}">
+        <div>
+            <span class="pill accent">{{ event.date }}</span>
+            <h3>{{ event.title }}</h3>
+            <p>{{ event.description }}</p>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

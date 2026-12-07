@@ -1,0 +1,26 @@
+﻿{% extends 'base.html' %}
+{% block title %}Contact | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero">
+    <div class="container">
+        <span class="section-tag light">Contact</span>
+        <h1>Get in touch with D.S.G.Patil College.</h1>
+    </div>
+</section>
+<section class="section container split-layout">
+    <div class="contact-panel">
+        <h2>Contact Information</h2>
+        <p><strong>Address:</strong> D.S.G.Patil College Yawal Road, Chopda , Jalgon , India</p>
+        <p><strong>Phone:</strong> +91 9422793280</p>
+        <p><strong>Email:</strong> MGTSM_ASC@YAHOO.COM </p>
+        
+    </div>
+    <form class="form-card" method="post">
+        <h3>Contact Form</h3>
+        <label>Name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+    </form>
+</section>
+{% endblock %}

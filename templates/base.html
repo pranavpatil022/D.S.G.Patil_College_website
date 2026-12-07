@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} D.S.G.Patil College{% endblock %}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="site-loader" id="siteLoader">
+        <div class="loader-mark"></div>
+        <p>Loading D.S.G.Patil College</p>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-shell">
+            <a href="{{ url_for('main.index') }}" class="brand">
+                <span class="brand-mark">RC</span>
+                <span>
+                    <strong> D.S.G.Patil College</strong>
+                    <small>Official Public Website</small>
+                </span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+            <nav class="site-nav" id="siteNav">
+                <a href="{{ url_for('main.index') }}">Home</a>
+                <a href="{{ url_for('main.about') }}">About</a>
+                <a href="{{ url_for('main.departments') }}">Departments</a>
+                <a href="{{ url_for('main.courses') }}">Courses</a>
+                <a href="{{ url_for('main.faculty') }}">Faculty</a>
+                <a href="{{ url_for('main.admissions') }}">Admissions</a>
+                <a href="{{ url_for('main.notices') }}">Notices</a>
+                <a href="{{ url_for('main.events') }}">Events</a>
+                <a href="{{ url_for('main.gallery') }}">Gallery</a>
+                <a href="{{ url_for('main.contact') }}">Contact</a>
+                {% if session.get('admin_user') %}
+                    <a href="{{ url_for('main.admin_dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('main.logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('main.login') }}" class="nav-button">Admin Login</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack container">
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>D.S.G.Patil College</h3>
+                <p>Empowering learners through excellence in teaching, innovation, research, and community leadership.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('main.admissions') }}">Admissions</a></li>
+                    <li><a href="{{ url_for('main.courses') }}">Programs</a></li>
+                    <li><a href="{{ url_for('main.notices') }}">Notices</a></li>
+                    <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <ul>
+                    <li>D.S.G.Patil  College Campus Road, Hyderabad</li>
+                    <li>+91 9422793280</li>
+                    <li>MGTSM_ASC@YAHOO.COM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 D.S.G.Patil College. All rights reserved.</div>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">×</button>
+        <img src="" alt="Preview" id="lightboxImage">
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+

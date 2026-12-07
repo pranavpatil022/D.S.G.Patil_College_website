@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#0b3b77"/>
+  <circle cx="400" cy="290" r="120" fill="#f8fafc"/>
+  <path d="M200 680c0-110 90-200 200-200s200 90 200 200" fill="#c53030"/>
+  <text x="400" y="760" fill="#fff" font-size="58" font-family="Segoe UI, Arial" font-weight="700" text-anchor="middle">PR</text>
+</svg>

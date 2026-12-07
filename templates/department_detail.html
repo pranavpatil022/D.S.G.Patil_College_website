@@ -1,0 +1,33 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ department.department_name }} | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero" style="background-image: linear-gradient(135deg, rgba(8, 28, 68, 0.88), rgba(185, 28, 28, 0.52)), url('{{ department.image_path }}');">
+    <div class="container">
+        <span class="section-tag light">Department Profile</span>
+        <h1>{{ department.department_name }}</h1>
+        <p>{{ department.description }}</p>
+    </div>
+</section>
+<section class="section container two-column">
+    <div>
+        <h2>Department Overview</h2>
+        <p>{{ department.description }}</p>
+        <h2>Head of Department</h2>
+        <p>{{ department.hod_name }}</p>
+        <h2>Laboratories and Facilities</h2>
+        <p>{{ department.facilities }}</p>
+    </div>
+    <div class="glass-card">
+        <h3>Faculty Members</h3>
+        <div class="stack-list tight">
+            {% for member in faculty %}
+            <article class="mini-card">
+                <h4>{{ member.name }}</h4>
+                <p>{{ member.designation }}</p>
+                <a href="{{ url_for('main.faculty_profile', faculty_id=member.faculty_id) }}" class="text-link">View Profile</a>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

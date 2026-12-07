@@ -1,0 +1,46 @@
+﻿{% extends 'base.html' %}
+{% block title %}Admissions | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero">
+    <div class="container">
+        <span class="section-tag light">Admissions</span>
+        <h1>Start your admission journey with confidence.</h1>
+    </div>
+</section>
+<section class="section container split-layout">
+    <div>
+        <h2>Admission Procedure</h2>
+        <ol class="ordered-list">
+            <li>Review the programs and eligibility criteria.</li>
+            <li>Submit an admission enquiry through the online form.</li>
+            <li>Receive guidance from the admissions office.</li>
+            <li>Complete document verification and fee payment.</li>
+        </ol>
+        <h2>Eligibility Criteria</h2>
+        <p>Eligibility varies by program. Applicants should meet the academic requirements for their chosen course and submit valid supporting documents.</p>
+        <h2>Required Documents</h2>
+        <ul class="check-list">
+            <li>Academic mark sheets and certificates</li>
+            <li>Passport-size photographs</li>
+            <li>Identity proof</li>
+            <li>Entrance score card if applicable</li>
+        </ul>
+        <h2>Admission Deadlines</h2>
+        <p>Applications for the 2026 academic cycle are accepted until June 30, 2026, subject to seat availability.</p>
+    </div>
+    <form class="form-card" method="post">
+        <h3>Admission Enquiry Form</h3>
+        <label>Name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Course
+            <select name="course" required>
+                {% for course in courses %}
+                <option value="{{ course.course_name }}">{{ course.course_name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Phone Number<input type="tel" name="phone" required></label>
+        <button class="btn btn-primary" type="submit">Submit Enquiry</button>
+    </form>
+</section>
+{% endblock %}

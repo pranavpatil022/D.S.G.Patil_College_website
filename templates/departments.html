@@ -1,0 +1,25 @@
+﻿{% extends 'base.html' %}
+{% block title %}Departments | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero department-hero">
+    <div class="container">
+        <span class="section-tag light">Departments</span>
+        <h1>Academic departments built for innovation, inquiry, and impact.</h1>
+    </div>
+</section>
+<section class="section container">
+    <div class="card-grid three">
+        {% for department in departments %}
+        <article class="dept-card reveal-on-scroll">
+            <img src="{{ department.image_path }}" alt="{{ department.department_name }}">
+            <div>
+                <h3>{{ department.department_name }}</h3>
+                <p>{{ department.description }}</p>
+                <p><strong>Head of Department:</strong> {{ department.hod_name }}</p>
+                <a href="{{ url_for('main.department_detail', department_id=department.department_id) }}" class="btn btn-secondary">View Department</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

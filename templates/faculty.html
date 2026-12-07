@@ -1,0 +1,26 @@
+﻿{% extends 'base.html' %}
+{% block title %}Faculty | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero">
+    <div class="container">
+        <span class="section-tag light">Faculty</span>
+        <h1>Meet the academic leaders of D.S.G.Patil College.</h1>
+    </div>
+</section>
+<section class="section container">
+    <div class="card-grid three">
+        {% for member in faculty_members %}
+        <article class="faculty-card reveal-on-scroll">
+            <img src="{{ member.photo }}" alt="{{ member.name }}">
+            <div>
+                <h3>{{ member.name }}</h3>
+                <p>{{ member.designation }}</p>
+                <p>{{ member.department }}</p>
+                <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+                <a href="{{ url_for('main.faculty_profile', faculty_id=member.faculty_id) }}" class="btn btn-secondary">View Profile</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

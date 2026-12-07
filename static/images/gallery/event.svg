@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#7f1d1d"/>
+  <rect x="140" y="120" width="920" height="560" rx="28" fill="#fff7ed"/>
+  <text x="180" y="260" fill="#7f1d1d" font-size="72" font-family="Segoe UI, Arial" font-weight="700">Campus Events</text>
+  <text x="180" y="340" fill="#1f2937" font-size="34" font-family="Segoe UI, Arial">Seminars, workshops, and student showcases</text>
+  <circle cx="260" cy="520" r="60" fill="#0b3b77"/>
+  <circle cx="430" cy="520" r="60" fill="#2563eb"/>
+  <circle cx="600" cy="520" r="60" fill="#c53030"/>
+  <circle cx="770" cy="520" r="60" fill="#0b3b77"/>
+  <circle cx="940" cy="520" r="60" fill="#2563eb"/>
+</svg>

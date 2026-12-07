@@ -1,0 +1,170 @@
+﻿{% extends 'base.html' %}
+{% block title %}Home | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="hero-section">
+    <div class="hero-slider" id="heroSlider">
+        {% for slide in slides %}
+        <article class="hero-slide {% if loop.first %}active{% endif %}" style="background-image: linear-gradient(135deg, rgba(7, 36, 77, 0.82), rgba(185, 28, 28, 0.58)), url('{{ slide.image_path }}');">
+            <div class="container hero-content">
+                <span class="eyebrow">Official Website of D.S.G.Patil College</span>
+                <h1>Professional education for ambitious futures.</h1>
+                <p>D.S.G.Patil College combines academic rigor, modern infrastructure, and strong placement support to help students build meaningful careers.</p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('main.admissions') }}" class="btn btn-primary">Apply for Admissions</a>
+                    <a href="{{ url_for('main.courses') }}" class="btn btn-secondary">Explore Courses</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<section class="section container principal-panel">
+    <div>
+        <span class="section-tag">Principal's Message</span>
+        <h2>Welcome to D.S.G.Patil College</h2>
+        <p>At D.S.G.Patil College, we believe education should inspire curiosity, confidence, and contribution. Our campus supports academic excellence with modern facilities, dedicated faculty, and a culture of innovation that prepares students for the opportunities of tomorrow.</p>
+        <p class="principal-sign">Dr. S. Lakshmi Narayan, Principal</p>
+    </div>
+    <div class="principal-card glass-card">
+        <h3>Why Choose Us?</h3>
+        <ul class="check-list">
+            <li>Industry-aligned programs and experiential learning</li>
+            <li>Mentoring, placements, and innovation-driven campus culture</li>
+            <li>Strong academic values with holistic student development</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section muted-section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Highlights</span>
+                <h2>Quick Highlights About the College</h2>
+            </div>
+        </div>
+        <div class="card-grid three">
+            {% for item in highlights %}
+            <article class="info-card reveal-on-scroll">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-head">
+        <div>
+            <span class="section-tag">Campus Impact</span>
+            <h2>D.S.G.Patil College in Numbers</h2>
+        </div>
+    </div>
+    <div class="stats-grid">
+        {% for label, value in stats.items() %}
+        <div class="stat-card reveal-on-scroll">
+            <span class="counter" data-target="{{ value }}">0</span>
+            <p>{{ label }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section container split-layout">
+    <div>
+        <div class="section-head slim">
+            <div>
+                <span class="section-tag">Official Updates</span>
+                <h2>Latest Notices</h2>
+            </div>
+            <a href="{{ url_for('main.notices') }}" class="text-link">View All</a>
+        </div>
+        <div class="stack-list">
+            {% for notice in notices %}
+            <article class="list-card reveal-on-scroll">
+                <span class="pill">{{ notice.date }}</span>
+                <h3>{{ notice.title }}</h3>
+                <p>{{ notice.description }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    <div>
+        <div class="section-head slim">
+            <div>
+                <span class="section-tag">Campus Calendar</span>
+                <h2>Upcoming Events</h2>
+            </div>
+            <a href="{{ url_for('main.events') }}" class="text-link">View All</a>
+        </div>
+        <div class="stack-list">
+            {% for event in events %}
+            <article class="list-card reveal-on-scroll">
+                <span class="pill accent">{{ event.date }}</span>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.description }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section muted-section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-tag">Academic Excellence</span>
+                <h2>Departments at a Glance</h2>
+            </div>
+            <a href="{{ url_for('main.departments') }}" class="btn btn-secondary">All Departments</a>
+        </div>
+        <div class="card-grid three">
+            {% for department in departments %}
+            <article class="dept-card reveal-on-scroll">
+                <img src="{{ department.image_path }}" alt="{{ department.department_name }}">
+                <div>
+                    <h3>{{ department.department_name }}</h3>
+                    <p>{{ department.description }}</p>
+                    <a href="{{ url_for('main.department_detail', department_id=department.department_id) }}" class="text-link">Explore Department</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-head">
+        <div>
+            <span class="section-tag">Campus Gallery</span>
+            <h2>A Preview of Student Life at D.S.G.Patil College</h2>
+        </div>
+        <a href="{{ url_for('main.gallery') }}" class="btn btn-primary">Open Gallery</a>
+    </div>
+    <div class="gallery-grid compact">
+        {% for item in gallery_items %}
+        <button class="gallery-item reveal-on-scroll" data-lightbox-image="{{ item.image_path }}" data-lightbox-caption="{{ item.caption }}">
+            <img src="{{ item.image_path }}" alt="{{ item.caption }}">
+            <span>{{ item.category }}</span>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section cta-section">
+    <div class="container cta-box">
+        <div>
+            <span class="section-tag light">Admissions 2026</span>
+            <h2>Begin your academic journey with D.S.G.Patil College.</h2>
+            <p>Explore career-focused courses, meet expert faculty, and join a campus built for growth.</p>
+        </div>
+        <div class="hero-actions">
+            <a href="{{ url_for('main.admissions') }}" class="btn btn-primary">Admission Enquiry</a>
+            <a href="{{ url_for('main.contact') }}" class="btn btn-secondary light">Contact Us</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

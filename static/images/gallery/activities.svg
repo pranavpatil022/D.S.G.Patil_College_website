@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#eff6ff"/>
+  <path d="M0 620 C240 540 360 740 600 640 C780 560 980 500 1200 620 V800 H0 Z" fill="#0b3b77"/>
+  <path d="M0 680 C240 600 430 790 650 700 C860 620 1000 600 1200 700 V800 H0 Z" fill="#c53030" opacity="0.85"/>
+  <text x="120" y="220" fill="#0b3b77" font-size="78" font-family="Segoe UI, Arial" font-weight="700">Student Activities</text>
+  <text x="120" y="300" fill="#334155" font-size="34" font-family="Segoe UI, Arial">Leadership, clubs, sports, and creativity in motion</text>
+</svg>

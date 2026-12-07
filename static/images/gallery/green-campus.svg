@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#dcfce7"/>
+  <rect x="120" y="140" width="960" height="500" rx="28" fill="#166534" opacity="0.18"/>
+  <circle cx="260" cy="420" r="120" fill="#166534" opacity="0.8"/>
+  <circle cx="580" cy="350" r="160" fill="#22c55e" opacity="0.8"/>
+  <circle cx="900" cy="430" r="140" fill="#15803d" opacity="0.8"/>
+  <text x="140" y="230" fill="#14532d" font-size="74" font-family="Segoe UI, Arial" font-weight="700">Green Campus</text>
+</svg>

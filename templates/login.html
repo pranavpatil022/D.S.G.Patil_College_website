@@ -1,0 +1,14 @@
+﻿{% extends 'base.html' %}
+{% block title %}Admin Login | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="section auth-section">
+    <form class="form-card auth-card" method="post">
+        <span class="section-tag">Admin Portal</span>
+        <h1>Login to manage the website</h1>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" required></label>
+        <button class="btn btn-primary" type="submit">Login</button>
+        <p class="helper-text">Demo credentials: admin@DSG.Patilcollege.edu / admin123</p>
+    </form>
+</section>
+{% endblock %}

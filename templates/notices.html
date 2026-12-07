@@ -1,0 +1,19 @@
+﻿{% extends 'base.html' %}
+{% block title %}Notices | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero">
+    <div class="container">
+        <span class="section-tag light">Notice Board</span>
+        <h1>Official announcements from D.S.G.Patil College.</h1>
+    </div>
+</section>
+<section class="section container stack-list">
+    {% for notice in notices %}
+    <article class="list-card reveal-on-scroll">
+        <span class="pill">{{ notice.date }}</span>
+        <h2>{{ notice.title }}</h2>
+        <p>{{ notice.description }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

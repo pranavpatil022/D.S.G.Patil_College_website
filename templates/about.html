@@ -1,0 +1,66 @@
+﻿{% extends 'base.html' %}
+{% block title %}About D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero">
+    <div class="container">
+        <span class="section-tag light">About D.S.G.Patil College</span>
+        <h1>Shaping futures through quality education and values.</h1>
+        <p>D.S.G.Patil College is committed to academic excellence, infrastructure-driven learning, and a student-first culture.</p>
+    </div>
+</section>
+
+<section class="section container two-column">
+    <div>
+        <h2>History of D.S.G.Patil College</h2>
+        <p>Founded with a vision to make quality higher education accessible, D.S.G.Patil College has grown into a respected institution known for engineering, science, commerce, and arts programs. Over the years, the college has expanded its academic offerings, upgraded its laboratories, and strengthened industry interaction to stay aligned with evolving professional needs.</p>
+        <h2>Mission</h2>
+        <p>To provide transformative education rooted in academic rigor, ethics, innovation, and service.</p>
+        <h2>Vision</h2>
+        <p>To be a leading multidisciplinary institution recognized for excellence in teaching, research, and social impact.</p>
+    </div>
+    <div class="glass-card">
+        <h3>Principal's Message</h3>
+        <p>D.S.G.Patil College nurtures learners with a balanced focus on knowledge, creativity, discipline, and leadership. Our faculty and facilities are dedicated to helping students achieve academic distinction and career readiness.</p>
+        <h3>Accreditation & Achievements</h3>
+        <ul class="check-list">
+            <li>Outcome-based academic planning and quality monitoring</li>
+            <li>Consistent placement drives and skill development programs</li>
+            <li>Student participation in research, innovation, and outreach</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section muted-section">
+    <div class="container card-grid three">
+        <article class="info-card">
+            <h3>Campus Infrastructure</h3>
+            <p>Smart classrooms, library resources, seminar halls, and digital learning support provide a professional academic environment.</p>
+        </article>
+        <article class="info-card">
+            <h3>Laboratories & Facilities</h3>
+            <p>Well-equipped labs, innovation spaces, workshops, sports facilities, and student activity centers enrich learning.</p>
+        </article>
+        <article class="info-card">
+            <h3>Student Development</h3>
+            <p>Mentoring, soft-skills training, cultural events, and entrepreneurship guidance support holistic growth.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-head">
+        <div>
+            <span class="section-tag">Campus Views</span>
+            <h2>Inside the D.S.G.Patil College Environment</h2>
+        </div>
+    </div>
+    <div class="gallery-grid compact">
+        {% for item in gallery_items %}
+        <button class="gallery-item" data-lightbox-image="{{ item.image_path }}" data-lightbox-caption="{{ item.caption }}">
+            <img src="{{ item.image_path }}" alt="{{ item.caption }}">
+            <span>{{ item.caption }}</span>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

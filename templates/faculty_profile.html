@@ -1,0 +1,20 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ member.name }} | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="section container profile-layout">
+    <div class="profile-media">
+        <img src="{{ member.photo }}" alt="{{ member.name }}">
+    </div>
+    <div>
+        <span class="section-tag">Faculty Profile</span>
+        <h1>{{ member.name }}</h1>
+        <p class="lead">{{ member.designation }} | {{ member.department }}</p>
+        <p>{{ member.bio }}</p>
+        <div class="detail-list">
+            <p><strong>Email:</strong> <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+            <p><strong>Department:</strong> {{ member.department }}</p>
+            <p><strong>Role:</strong> {{ member.designation }}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

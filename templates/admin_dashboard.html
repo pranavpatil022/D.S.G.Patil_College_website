@@ -1,0 +1,165 @@
+﻿{% extends 'base.html' %}
+{% block title %}Admin Dashboard | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero admin-hero">
+    <div class="container">
+        <span class="section-tag light">Admin Dashboard</span>
+        <h1>Manage notices, events, gallery, faculty, and enquiries.</h1>
+    </div>
+</section>
+
+<section class="section container admin-grid">
+    <div class="dashboard-panel">
+        <h2>Manage Notices</h2>
+        <form class="form-card compact-form" method="post" action="{{ url_for('main.create_notice') }}">
+            <label>Title<input type="text" name="title" required></label>
+            <label>Description<textarea name="description" rows="4" required></textarea></label>
+            <label>Date<input type="date" name="date" required></label>
+            <button class="btn btn-primary" type="submit">Add Notice</button>
+        </form>
+        <div class="table-stack">
+            {% for notice in notices %}
+            <form class="admin-item" method="post" action="{{ url_for('main.update_notice', notice_id=notice.notice_id) }}">
+                <input type="text" name="title" value="{{ notice.title }}" required>
+                <textarea name="description" rows="3" required>{{ notice.description }}</textarea>
+                <input type="date" name="date" value="{{ notice.date }}" required>
+                <div class="admin-actions">
+                    <button class="btn btn-secondary" type="submit">Update</button>
+                </div>
+            </form>
+            <form method="post" action="{{ url_for('main.delete_notice', notice_id=notice.notice_id) }}">
+                <button class="btn btn-danger" type="submit">Delete</button>
+            </form>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+        <h2>Manage Events</h2>
+        <form class="form-card compact-form" method="post" action="{{ url_for('main.create_event') }}" enctype="multipart/form-data">
+            <label>Title<input type="text" name="title" required></label>
+            <label>Description<textarea name="description" rows="4" required></textarea></label>
+            <label>Date<input type="date" name="date" required></label>
+            <label>Image URL<input type="url" name="image_url"></label>
+            <label>Or Upload Image<input type="file" name="image" accept="image/*"></label>
+            <button class="btn btn-primary" type="submit">Add Event</button>
+        </form>
+        <div class="table-stack">
+            {% for event in events %}
+            <form class="admin-item" method="post" action="{{ url_for('main.update_event', event_id=event.event_id) }}" enctype="multipart/form-data">
+                <input type="text" name="title" value="{{ event.title }}" required>
+                <textarea name="description" rows="3" required>{{ event.description }}</textarea>
+                <input type="date" name="date" value="{{ event.date }}" required>
+                <input type="url" name="image_url" value="{{ event.image }}">
+                <input type="file" name="image" accept="image/*">
+                <div class="admin-actions">
+                    <button class="btn btn-secondary" type="submit">Update</button>
+                </div>
+            </form>
+            <form method="post" action="{{ url_for('main.delete_event', event_id=event.event_id) }}">
+                <button class="btn btn-danger" type="submit">Delete</button>
+            </form>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+        <h2>Manage Gallery</h2>
+        <form class="form-card compact-form" method="post" action="{{ url_for('main.create_gallery_item') }}" enctype="multipart/form-data">
+            <label>Category<input type="text" name="category" required></label>
+            <label>Caption<input type="text" name="caption" required></label>
+            <label>Image URL<input type="url" name="image_url"></label>
+            <label>Or Upload Image<input type="file" name="image" accept="image/*"></label>
+            <button class="btn btn-primary" type="submit">Add Gallery Item</button>
+        </form>
+        <div class="mini-grid">
+            {% for item in gallery_items %}
+            <article class="gallery-admin-card">
+                <img src="{{ item.image_path }}" alt="{{ item.caption }}">
+                <p>{{ item.category }}</p>
+                <small>{{ item.caption }}</small>
+                <form method="post" action="{{ url_for('main.delete_gallery_item', image_id=item.image_id) }}">
+                    <button class="btn btn-danger" type="submit">Delete</button>
+                </form>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+        <h2>Manage Faculty</h2>
+        <form class="form-card compact-form" method="post" action="{{ url_for('main.create_faculty') }}" enctype="multipart/form-data">
+            <label>Name<input type="text" name="name" required></label>
+            <label>Department
+                <select name="department" required>
+                    {% for department in departments %}
+                    <option value="{{ department.department_name }}">{{ department.department_name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Designation<input type="text" name="designation" required></label>
+            <label>Email<input type="email" name="email" required></label>
+            <label>Bio<textarea name="bio" rows="4" required></textarea></label>
+            <label>Photo URL<input type="url" name="photo_url"></label>
+            <label>Or Upload Photo<input type="file" name="photo" accept="image/*"></label>
+            <button class="btn btn-primary" type="submit">Add Faculty</button>
+        </form>
+        <div class="table-stack">
+            {% for member in faculty_members %}
+            <form class="admin-item" method="post" action="{{ url_for('main.update_faculty', faculty_id=member.faculty_id) }}" enctype="multipart/form-data">
+                <input type="text" name="name" value="{{ member.name }}" required>
+                <select name="department" required>
+                    {% for department in departments %}
+                    <option value="{{ department.department_name }}" {% if member.department == department.department_name %}selected{% endif %}>{{ department.department_name }}</option>
+                    {% endfor %}
+                </select>
+                <input type="text" name="designation" value="{{ member.designation }}" required>
+                <input type="email" name="email" value="{{ member.email }}" required>
+                <textarea name="bio" rows="3" required>{{ member.bio }}</textarea>
+                <input type="url" name="photo_url" value="{{ member.photo }}">
+                <input type="file" name="photo" accept="image/*">
+                <div class="admin-actions">
+                    <button class="btn btn-secondary" type="submit">Update</button>
+                </div>
+            </form>
+            <form method="post" action="{{ url_for('main.delete_faculty', faculty_id=member.faculty_id) }}">
+                <button class="btn btn-danger" type="submit">Delete</button>
+            </form>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+        <h2>Admission Enquiries</h2>
+        <div class="table-stack">
+            {% for item in admissions %}
+            <article class="data-card">
+                <h3>{{ item.name }}</h3>
+                <p><strong>Course:</strong> {{ item.course }}</p>
+                <p><strong>Email:</strong> {{ item.email }}</p>
+                <p><strong>Phone:</strong> {{ item.phone }}</p>
+                <small>{{ item.submitted_at }}</small>
+            </article>
+            {% else %}
+            <p>No admission enquiries yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+        <h2>Contact Messages</h2>
+        <div class="table-stack">
+            {% for item in messages %}
+            <article class="data-card">
+                <h3>{{ item.name }}</h3>
+                <p><strong>Email:</strong> {{ item.email }}</p>
+                <p>{{ item.message }}</p>
+                <small>{{ item.submitted_at }}</small>
+            </article>
+            {% else %}
+            <p>No contact messages yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+﻿{% extends 'base.html' %}
+{% block title %}Courses | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero">
+    <div class="container">
+        <span class="section-tag light">Programs</span>
+        <h1>Career-focused undergraduate and postgraduate programs.</h1>
+    </div>
+</section>
+<section class="section container">
+    <div class="section-head"><div><span class="section-tag">Undergraduate</span><h2>Undergraduate Programs</h2></div></div>
+    <div class="card-grid three">
+        {% for course in ug_courses %}
+        <article class="info-card reveal-on-scroll">
+            <h3>{{ course.course_name }}</h3>
+            <p>{{ course.description }}</p>
+            <p><strong>Eligibility:</strong> {{ course.eligibility }}</p>
+            <p><strong>Duration:</strong> {{ course.duration }}</p>
+            <p><strong>Career Opportunities:</strong> {{ course.careers }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+<section class="section muted-section">
+    <div class="container">
+        <div class="section-head"><div><span class="section-tag">Postgraduate</span><h2>Postgraduate Programs</h2></div></div>
+        <div class="card-grid three">
+            {% for course in pg_courses %}
+            <article class="info-card reveal-on-scroll">
+                <h3>{{ course.course_name }}</h3>
+                <p>{{ course.description }}</p>
+                <p><strong>Eligibility:</strong> {{ course.eligibility }}</p>
+                <p><strong>Duration:</strong> {{ course.duration }}</p>
+                <p><strong>Career Opportunities:</strong> {{ course.careers }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+﻿{% extends 'base.html' %}
+{% block title %}Gallery | D.S.G.Patil College{% endblock %}
+{% block content %}
+<section class="page-hero small-hero">
+    <div class="container">
+        <span class="section-tag light">Gallery</span>
+        <h1>Campus, classrooms, laboratories, events, and student activities.</h1>
+    </div>
+</section>
+<section class="section container">
+    <div class="gallery-grid">
+        {% for item in gallery_items %}
+        <button class="gallery-item reveal-on-scroll" data-lightbox-image="{{ item.image_path }}" data-lightbox-caption="{{ item.caption }}">
+            <img src="{{ item.image_path }}" alt="{{ item.caption }}">
+            <span>{{ item.category }}</span>
+        </button>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
